@@ -306,3 +306,9 @@ results/arm_comparison_fullgrad/
 results/pop_pipeline_adapt/
 results/tau_quick/
 results/within_driver/
+
+# State ablations (docs/ablations_state_residual.md): outputs are not versioned.
+# The commands in that doc regenerate results/ablations/ and the checkpoints;
+# state_null.py rebuilds the scrambled inputs in data/ablations/.
+results/ablations/
+trained_models/ablations/

@@ -446,7 +446,7 @@ Download `danipulidoe/proactivity_preference_dataset`  into data/study1_data/.
 data/labeled_data.jsonl
         │
         ▼
- ① run_population_pipeline ──► results/pop_pipeline/corn_w10/selected_population.json
+ ① run_population_pipeline ──► results/pop_adapt_full/selected_population_FINAL.json
         │                        (hyperparameter sweep; also the CE ablation)
         ▼
  ② run_lodo_population ──────► trained_models/lodo/pop_heldout_<pid>.pt  ×12
@@ -479,7 +479,7 @@ uv run python -m ProVoice.training_scripts.run_population_pipeline \
 # ② 12 held-out population models at the selected configuration
 uv run python -m ProVoice.training_scripts.run_lodo_population \
     --in data/labeled_data.jsonl \
-    --selected results/pop_pipeline/corn_w10/selected_population.json
+    --selected results/pop_adapt_full/selected_population_FINAL.json
 
 # ③ L2-SP arm: select tau, produce the per-driver learning curves
 uv run python -m ProVoice.training_scripts.sweep_l2sp_tau \
@@ -489,7 +489,7 @@ uv run python -m ProVoice.training_scripts.sweep_l2sp_tau \
 uv run python -m ProVoice.training_scripts.sweep_anil_hparams \
     --in data/labeled_data.jsonl \
     --selected-tau results/l2sp_sweep/selected_tau.json \
-    --selected-population results/pop_pipeline/corn_w10/selected_population.json \
+    --selected-population results/pop_adapt_full/selected_population_FINAL.json \
     --outdir results/anil_sweep
 
 # Ⓑ 12 held-out meta-initializations
